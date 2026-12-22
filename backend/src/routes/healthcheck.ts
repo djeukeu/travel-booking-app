@@ -1,4 +1,5 @@
 import { Response, Request } from 'express';
+
 import { Prisma } from 'src/service/prisma';
 
 export const serverHealth = async (_req: Request, res: Response) => {

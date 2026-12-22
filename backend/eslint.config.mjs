@@ -54,16 +54,25 @@ export default defineConfig([
             ],
         },
     },
-    js.configs.recommended,
+    {
+        ...js.configs.recommended,
+        files: ['**/*.{js,mjs,cjs,jsx,mjsx,ts,tsx,mts,cts}'],
+    },
     tseslint.configs.recommended,
     eslintConfigPrettier,
-    eslintPluginPrettierRecommended,
     {
+        ...eslintPluginPrettierRecommended,
+        files: ['**/*.{js,mjs,cjs,jsx,mjsx,ts,tsx,mts,cts}'],
+    },
+    {
+        files: ['**/*.{js,mjs,cjs,jsx,mjsx,ts,tsx,mts,cts}'],
         rules: {
             'prettier/prettier': 'error',
             'linebreak-style': ['error', 'unix'],
             'no-console': 'warn',
         },
+    },
+    {
         settings: {
             'import-x/parsers': {
                 '@typescript-eslint/parser': ['.ts'],

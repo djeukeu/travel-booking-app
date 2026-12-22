@@ -5,14 +5,14 @@ import { expressMiddleware } from '@as-integrations/express5';
 import config from 'src/config';
 import schema from './schema';
 import { app } from './service/express';
-import { serverHealth } from './routes/healthcheck';
+import { databaseHealthcheck, serverHealth } from './routes/healthcheck';
 import log from './logger';
+import { Prisma } from './service/prisma';
 
 const server = async () => {
     const httpServer = createServer(app);
 
-    // const prisma = new Prisma();
-    // await prisma.start();
+    await Prisma.start();
 
     const apolloServer = new ApolloServer({
         schema,
@@ -25,7 +25,7 @@ const server = async () => {
     await apolloServer.start();
 
     app.get('/health', serverHealth);
-    // app.get('/db-health', databaseHealthcheck);
+    app.get('/db-health', databaseHealthcheck);
 
     app.use(
         '/graphql',

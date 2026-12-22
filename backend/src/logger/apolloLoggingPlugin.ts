@@ -1,7 +1,8 @@
-import { ApolloServerPlugin } from "@apollo/server";
-import log from ".";
+import { ApolloServerPlugin } from '@apollo/server';
 import { performance } from 'node:perf_hooks';
-import { GraphQLContext } from "src/type/graphql";
+
+import log from '.';
+import { GraphQLContext } from 'src/type/graphql';
 
 export const apolloLoggingPlugin: ApolloServerPlugin<GraphQLContext> = {
     async requestDidStart() {

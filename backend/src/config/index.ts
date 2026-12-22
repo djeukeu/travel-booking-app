@@ -11,6 +11,19 @@ const conf = convict({
             default: 'development',
             env: 'APP_ENV',
         },
+        log_level: {
+            format: [
+                'fatal',
+                'error',
+                'warn',
+                'info',
+                'debug',
+                'trace',
+                'silent',
+            ],
+            default: 'info',
+            env: 'LOG_LEVEL',
+        },
         app_name: {
             format: 'String',
             default: 'travel-booking-service',

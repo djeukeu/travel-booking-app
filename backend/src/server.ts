@@ -8,18 +8,21 @@ import { app } from './service/express';
 import { databaseHealthcheck, serverHealth } from './routes/healthcheck';
 import log from './logger';
 import { Prisma } from './service/prisma';
+import { apolloLoggingPlugin } from './logger/apolloLoggingPlugin';
+import { GraphQLContext } from './type/graphql';
 
 const server = async () => {
     const httpServer = createServer(app);
 
     await Prisma.start();
 
-    const apolloServer = new ApolloServer({
+    const apolloServer = new ApolloServer<GraphQLContext>({
         schema,
         introspection: config.env !== 'production',
         csrfPrevention: false,
         cache: 'bounded',
         logger: log,
+        plugins: [apolloLoggingPlugin],
     });
 
     await apolloServer.start();
@@ -36,17 +39,15 @@ const server = async () => {
         })
     );
 
-    new Promise<void>((resolve) =>
-        httpServer.listen({ port: config.port }, resolve)
-    )
-        .then(() => {
-            log.info(
-                `🚀 ${config.app_name} Service running on port: ${config.port}`
-            );
-        })
-        .catch((err) => {
-            log.error(err);
-        });
+    await new Promise<void>((resolve, reject) => {
+        httpServer.once('error', reject);
+        httpServer.listen({ port: config.port }, resolve);
+    });
+
+    log.info({ port: config.port }, 'HTTP server listening');
 };
 
-server();
+server().catch((err: unknown) => {
+    log.fatal({ err }, 'Server startup failed');
+    process.exitCode = 1;
+});

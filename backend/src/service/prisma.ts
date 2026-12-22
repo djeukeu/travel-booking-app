@@ -15,9 +15,9 @@ export class Prisma {
     static async start() {
         try {
             await Prisma.prisma.$connect();
-            log.info(`🛠️ ${config.app_name} db connected!`);
+            log.info({ app: config.app_name }, 'Database connected');
         } catch (err) {
-            log.error(err);
+            log.error({ err }, 'Database connection failed');
             throw err;
         }
     }
@@ -25,9 +25,8 @@ export class Prisma {
     static async health() {
         try {
             await Prisma.prisma.$queryRaw`SELECT 1`;
-            log.info(`🛠️ ${config.app_name} db healthy!`);
         } catch (err) {
-            log.error(err);
+            log.error({ err }, 'Database health check failed');
             throw err;
         }
     }

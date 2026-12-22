@@ -2,15 +2,14 @@ import pino from 'pino';
 
 import config from 'src/config';
 
-const isDevelopment = config.env !== 'production';
+const isDevelopment = config.env === 'development';
 
 const log = pino({
-    level: 'info',
+    level: config.log_level,
 
     base: {
         service: 'travel-booking-api',
         environment: config.env,
-        pid: false,
     },
 
     timestamp: pino.stdTimeFunctions.isoTime,
@@ -18,11 +17,16 @@ const log = pino({
     redact: {
         paths: [
             'password',
+            '*.password',
             'token',
+            '*.token',
             'accessToken',
+            '*.accessToken',
             'refreshToken',
+            '*.refreshToken',
             'req.headers.authorization',
             'req.headers.cookie',
+            'res.headers["set-cookie"]',
         ],
         censor: '[REDACTED]',
     },

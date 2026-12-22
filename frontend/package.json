@@ -16,13 +16,10 @@
     "start": "react-scripts start",
     "build": "react-scripts build",
     "test": "react-scripts test",
-    "eject": "react-scripts eject"
-  },
-  "eslintConfig": {
-    "extends": [
-      "react-app",
-      "react-app/jest"
-    ]
+    "eject": "react-scripts eject",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "pretty": "yarn prettier --write . "
   },
   "browserslist": {
     "production": [
@@ -35,5 +32,17 @@
       "last 1 firefox version",
       "last 1 safari version"
     ]
+  },
+  "devDependencies": {
+    "@eslint-react/eslint-plugin": "^5.30.9",
+    "@eslint/docker": "^0.2.0",
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.17.0",
+    "eslint-config-prettier": "^10.2.0",
+    "eslint-plugin-import-x": "^4.20.4",
+    "eslint-plugin-prettier": "^5.5.7",
+    "globals": "^17.15.1",
+    "prettier": "^3.10.3",
+    "typescript": "^6.0.3"
   }
 }

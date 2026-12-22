@@ -1,9 +1,9 @@
 const mutation = {
-	userLogin: {
-		resolve: async () => {
-			return 'mutation';
-		},
-	},
+    userLogin: {
+        resolve: async () => {
+            return 'mutation';
+        },
+    },
 };
 
 export default mutation;

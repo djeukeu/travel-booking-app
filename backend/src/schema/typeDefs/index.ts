@@ -16,8 +16,6 @@ const typeDefs = gql`
         firstname: String
         lastname: String
     }
-
-
 `;
 
 export default typeDefs;

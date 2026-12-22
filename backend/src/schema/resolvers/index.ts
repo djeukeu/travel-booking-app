@@ -1,5 +1,5 @@
-import mutation from "./mutation";
-import query from "./query";
+import mutation from './mutation';
+import query from './query';
 
 const resolvers = {
     Mutation: mutation,

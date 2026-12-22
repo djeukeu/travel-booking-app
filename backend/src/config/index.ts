@@ -4,24 +4,24 @@ import * as dotenv from 'dotenv';
 dotenv.config();
 
 const conf = convict({
-	config: {
-		port: { format: 'port', default: 4000, env: 'PORT' },
-		env: {
-			format: ['production', 'development', 'staging'],
-			default: 'development',
-			env: 'APP_ENV',
-		},
-		app_name: {
-			format: 'String',
-			default: 'travel-booking-service',
-			env: 'APP_NAME',
-		},
-		db_url: {
-			format: 'String',
-			default: '',
-			env: 'DATABASE_URL',
-		},
-	},
+    config: {
+        port: { format: 'port', default: 4000, env: 'PORT' },
+        env: {
+            format: ['production', 'development', 'staging'],
+            default: 'development',
+            env: 'APP_ENV',
+        },
+        app_name: {
+            format: 'String',
+            default: 'travel-booking-service',
+            env: 'APP_NAME',
+        },
+        db_url: {
+            format: 'String',
+            default: '',
+            env: 'DATABASE_URL',
+        },
+    },
 });
 
 conf.validate({ allowed: 'strict' });

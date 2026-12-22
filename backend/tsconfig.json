@@ -1,0 +1,57 @@
+{
+    "compilerOptions": {
+        /* Language and Environment */
+        "target": "es6",
+
+        /* Modules */
+        "module": "commonjs",
+
+        "rootDir": "src",
+        "moduleResolution": "node",
+        "ignoreDeprecations": "5.0",
+        "baseUrl": "./",
+
+        "paths": {
+            "src/*": ["./src/*"]
+        },
+
+        /* JavaScript Support */
+        "allowJs": true,
+
+        "checkJs": true,
+
+        /* Emit */
+        "outDir": "dist",
+
+        "removeComments": true,
+        "newLine": "lf",
+        "preserveConstEnums": true,
+
+        /* Interop Constraints */
+        "allowSyntheticDefaultImports": true,
+
+        "esModuleInterop": true,
+        "forceConsistentCasingInFileNames": true,
+
+        /* Type Checking */
+        "strict": true,
+
+        "noUnusedLocals": true,
+        "noUnusedParameters": true,
+        "noFallthroughCasesInSwitch": true,
+        "noImplicitOverride": true,
+        "noPropertyAccessFromIndexSignature": true,
+        "allowUnusedLabels": false,
+        "allowUnreachableCode": false,
+        "noImplicitReturns": true,
+
+        /* Completeness */
+        "skipLibCheck": true,
+
+        "sourceMap": true,
+        "inlineSources": true,
+        "sourceRoot": "/"
+    },
+    "include": ["./src/**/*"],
+    "exclude": ["node_modules", "dist"]
+}

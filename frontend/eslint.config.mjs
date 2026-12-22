@@ -14,7 +14,10 @@ export default defineConfig([
     extends: ["js/recommended"],
     languageOptions: { globals: { ...globals.browser, ...globals.node } },
   },
-  eslintReact.configs.recommended,
+  {
+    ...eslintReact.configs.recommended,
+    files: ["**/*.{js,jsx}"],
+  },
   {
     files: [
       "**/Dockerfile",
@@ -27,7 +30,10 @@ export default defineConfig([
     extends: ["docker/recommended"],
   },
   eslintConfigPrettier,
-  eslintPluginPrettierRecommended,
+  {
+    ...eslintPluginPrettierRecommended,
+    files: ["**/*.{js,mjs,cjs,jsx}"],
+  },
   {
     files: ["**/*.{js,jsx}"],
     extends: [importPlugin.flatConfigs["react"]],
@@ -61,7 +67,6 @@ export default defineConfig([
       semi: ["error", "always"],
       "linebreak-style": ["error", "unix"],
       "react/prop-types": ["off"],
-      "prettier/prettier": "error",
       "no-console": "warn",
       "react/display-name": "off",
     },

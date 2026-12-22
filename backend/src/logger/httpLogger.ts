@@ -1,25 +1,26 @@
-// import { randomUUID } from 'node:crypto';
-// import { pinoHttp } from 'pino-http';
-// import log from '.';
+import { randomUUID } from 'node:crypto';
+import { pinoHttp } from 'pino-http';
 
-// export const httpLogger = pinoHttp({
-//     logger: log,
+import log from '.';
 
-//     genReqId: (req, res) => {
-//         const header = req.headers['x-request-id'];
-//         const id = typeof header === 'string' && header ? header : randomUUID();
-//         res.setHeader('x-request-id', id);
-//         return id;
-//     },
+export const httpLogger = pinoHttp({
+    logger: log,
 
-//     customLogLevel: (_req, res, err) => {
-//         if (err || res.statusCode >= 500) return 'error';
-//         if (res.statusCode >= 400) return 'warn';
-//         return 'info';
-//     },
+    genReqId: (req, res) => {
+        const header = req.headers['x-request-id'];
+        const id = typeof header === 'string' && header ? header : randomUUID();
+        res.setHeader('x-request-id', id);
+        return id;
+    },
 
-//     autoLogging: {
-//         ignore: (req) => req.url === '/health',
-//         // ignore: (req) => req.url === '/db-health',
-//     },
-// });
+    customLogLevel: (_req, res, err) => {
+        if (err || res.statusCode >= 500) return 'error';
+        if (res.statusCode >= 400) return 'warn';
+        return 'info';
+    },
+
+    autoLogging: {
+        ignore: (req) => req.url === '/health',
+        // ignore: (req) => req.url === '/db-health',
+    },
+});
